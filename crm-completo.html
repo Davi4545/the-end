@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>ONDIS CRM Completo</title>
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./ondis-premium.css?v=13.3">
+  <link rel="stylesheet" href="./crm-completo.css">
+  <script src="./ondis-premium.js?v=13.3"></script>
+<link rel="stylesheet" href="./ondis-v9.css">
+<script src="./ondis-v9.js" defer></script>
+<link rel="stylesheet" href="./ondis-v11.css?v=12.3.0"><script src="./ondis-v11.js?v=13.3" defer></script>  <link rel="stylesheet" href="./ondis-visual-refresh.css?v=1.0.0">
+<link rel="stylesheet" href="./ondis-ui-v2.css?v=2.1.1"/>
+<script defer src="./ondis-theme-v2.js?v=2.1.0"></script>
+<link rel="stylesheet" href="./ondis-visual-v4.css?v=4.0.0"/>
+
+<!-- A folha V6 tinha um seletor global que deixava botões do CRM sem contraste. -->
+<link rel="stylesheet" href="./ondis-crm-retail-v15.css?v=15.0.0">
+
+<link rel="stylesheet" href="./ondis-crm18-completo.css?v=18.1.0">
+<style id="on-feature-style">
+/* ONDIS: áreas adicionais nas telas existentes, sem afetar componentes originais */
+#on-agenda, #on-reservas {margin-top:18px;--on-accent:#a51939;--on-muted:#667085;color:#253044}
+#on-agenda .on-section-head,#on-reservas .on-section-head {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+#on-agenda .on-section-head h2,#on-reservas .on-section-head h2 {font-size:17px;margin:0;color:#232f45}
+.on-hint {font-size:12px;color:#68768c;margin:6px 0 12px;line-height:1.5}
+.on-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.on-item{border:1px solid #e5e7eb;border-radius:14px;background:#fff;padding:14px;box-shadow:0 3px 16px rgba(28,38,54,.035)}
+.on-item strong{display:block;font-size:14px;overflow-wrap:anywhere}.on-meta{font-size:12px;color:#68768c;margin:7px 0;line-height:1.5;overflow-wrap:anywhere}
+.on-chip{display:inline-flex;border-radius:999px;padding:3px 9px;font-size:10px;font-weight:750;background:#f7e9ee;color:#9b1737}
+.on-action {border:1px solid #dfd4d8;background:#fff;color:#8c1937;padding:7px 11px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer}
+.on-action:focus-visible{outline:2px solid #a51939;outline-offset:2px}
+.on-empty {padding:20px;color:#6c7786;font-size:13px;border:1px dashed #d5dce7;border-radius:13px;background:#fafbfc}
+.on-inline-error{font-size:12px;color:#a30f35;padding:8px 0}
+.on-form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.on-form label{display:grid;gap:6px;color:#344054;font-size:12px;font-weight:700}
+.on-form input,.on-form select,.on-form textarea{width:100%;min-width:0;box-sizing:border-box;padding:11px 12px;border:1px solid #dce0e8;border-radius:10px;background:#fff;color:#202b3d;font:inherit;font-size:13px}
+.on-form label.wide {grid-column:1 / -1}
+.on-form dialog {color:#202b3d}
+.on-modal {border:none;border-radius:18px;padding:24px;width:min(540px,calc(100vw - 24px));max-height:90dvh;overflow:auto;box-shadow:0 24px 90px #0b132445;background:#fff;color:#202b3d}
+.on-modal::backdrop {background:#10182899}
+.on-modal h2{margin:0 0 16px;font-size:19px}
+.on-modal footer{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.on-btn{border:0;border-radius:11px;padding:10px 15px;font-size:12px;font-weight:800;cursor:pointer;background:#ac1737;color:white}
+.on-btn.secondary{border:1px solid #d5d9e3;background:white;color:#495166}
+@media(max-width:560px){.on-form{grid-template-columns:1fr}.on-modal{padding:18px}}
+</style>
+</head>
+<body data-ondis-refresh="crm-full">
+  <div class="loading show" id="loadingScreen" role="status" aria-live="polite">
+    <span class="spinner"></span>
+    <strong id="loadingText">Carregando dados reais do CRM…</strong>
+  </div>
+
+  <div class="crm-shell">
+    <aside class="crm-sidebar" id="crmSidebar">
+      <div class="crm-brand crm-brand-v151">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 3 43 13.5v21L24 45 5 34.5v-21L24 3Z" stroke="currentColor" stroke-width="3"/><path d="m12 16 12-7 12 7-12 7-12-7Zm0 8 12 7 12-7M12 32l12 7 12-7" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></div>
+        <div class="crm-brand-copy"><strong>ONDIS</strong><span>CRM Completo</span></div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Fechar menu">×</button>
+      </div>
+
+      <nav class="crm-nav" aria-label="Navegação do CRM">
+        <div class="nav-group"><span>Painel</span>
+          <button class="nav-link active" data-view="hoje"><i>⌂</i>Visão geral</button>
+        </div>
+        <div class="nav-group"><span>Relacionamento</span>
+          <button class="nav-link" data-view="clientes"><i>◉</i>Clientes</button>
+          <button class="nav-link" data-view="segmentos"><i>◇</i>Segmentos</button>
+          <button class="nav-link" data-view="atendimentos"><i>◌</i>Atendimentos</button>
+          <button class="nav-link" data-view="agenda"><i>□</i>Agenda</button>
+        </div>
+        <div class="nav-group"><span>Vendas</span>
+          <button class="nav-link" data-view="funil"><i>▥</i>Jornada de compra</button>
+          <button class="nav-link" data-view="orcamentos"><i>▤</i>Orçamentos de clientes</button>
+          <button class="nav-link" data-view="produtos"><i>⌁</i>Preferências e produtos</button>
+        </div>
+        <div class="nav-group"><span>Engajamento</span>
+          <button class="nav-link" data-view="campanhas"><i>◈</i>Campanhas</button>
+          <button class="nav-link" data-view="jornadas"><i>↝</i>Jornadas</button>
+          <button class="nav-link" data-view="fidelidade"><i>☆</i>Pós-venda e fidelidade</button>
+        </div>
+        <div class="nav-group"><span>Performance</span>
+          <button class="nav-link" data-view="metricas"><i>⌁</i>Métricas</button>
+          <button class="nav-link manager-only" data-view="equipe"><i>♙</i>Equipe</button>
+        </div>
+        <div class="nav-group admin-only"><span>Administração</span>
+          <button class="nav-link" data-view="integracoes"><i>⇄</i>Integrações</button>
+          <button class="nav-link" data-view="usuarios"><i>♧</i>Usuários e permissões</button>
+          <button class="nav-link" data-view="lgpd"><i>⌾</i>LGPD e auditoria</button>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <a href="./crm.html">CRM Simplificado</a>
+        <a href="./index.html">Voltar ao ONDIS</a>
+      </div>
+    </aside>
+
+    <main class="crm-main">
+      <header class="crm-topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+        <div class="top-title"><strong id="pageTitle">CRM Completo</strong><span id="storeContext">Carregando loja…</span></div>
+        <div class="top-actions">
+          <button class="btn btn-super" id="openSuper">✦ IA ONDIS</button>
+          <span class="role-pill" id="rolePill">—</span>
+          <button class="icon-btn" id="logoutButton" title="Sair">↪</button>
+        </div>
+      </header>
+
+      <div class="crmV15FullHero"><div><span class="crmV15Eyebrow">GESTÃO COMERCIAL · ONDIS</span><h1>Central de relacionamento 360°</h1><p>Clientes, oportunidades, retornos e fidelização da sua loja — com dados reais e ações em um só lugar.</p></div><div class="crmV15FullLinks"><button type="button" data-crm-view-shortcut="clientes">Clientes 360°</button><button type="button" data-crm-view-shortcut="agenda">Retornos</button><button type="button" data-crm-view-shortcut="fidelidade">Fidelização</button></div></div>
+      <section class="global-filters" id="globalFilters">
+        <label>Período
+          <select id="periodFilter">
+            <option value="today">Hoje</option>
+            <option value="7">Últimos 7 dias</option>
+            <option value="30" selected>Últimos 30 dias</option>
+            <option value="90">Últimos 90 dias</option>
+            <option value="month">Este mês</option>
+            <option value="custom">Personalizado</option>
+          </select>
+        </label>
+        <label class="custom-date hidden">Início<input type="date" id="dateStart"></label>
+        <label class="custom-date hidden">Fim<input type="date" id="dateEnd"></label>
+        <label class="manager-only">Vendedor<select id="sellerFilter"><option value="">Todos</option></select></label>
+        <button class="btn btn-ghost" id="refreshButton">↻ Atualizar</button>
+      </section>
+
+      <div class="permission-banner hidden" id="permissionBanner"></div>
+      <div class="crm-content">
+        <section class="crm-view active" id="view-hoje" data-title="Hoje">
+          <div class="view-head"><div><span class="eyebrow">Central de comando</span><h1>Prioridades do relacionamento</h1><p>Clientes que precisam de contato, retornos e oportunidades com base nos registros da loja.</p></div><button class="btn btn-primary" data-action="new-deal">+ Nova oportunidade</button></div>
+          <div class="kpi-grid" id="todayKpis"></div>
+          <div class="section-card priority-card"><div class="section-head"><div><h2>Prioridades de hoje</h2><p id="prioritySummary">Carregando recomendações…</p></div><select id="priorityFilter"><option value="">Todas</option><option value="atrasada">Atrasadas</option><option value="alto">Alto potencial</option><option value="posvenda">Pós-venda</option></select></div><div id="priorityList"></div></div>
+          <div class="two-columns"><div class="section-card"><div class="section-head"><h2>Pipeline por etapa</h2></div><div id="todayPipeline"></div></div><div class="section-card"><div class="section-head"><h2>Próximas atividades</h2><button class="text-btn" data-action="new-task">Criar tarefa</button></div><div id="todayTasks"></div></div></div>
+        </section>
+
+        <section class="crm-view" id="view-clientes" data-title="Clientes">
+          <div class="view-head"><div><span class="eyebrow">Relacionamento</span><h1>Clientes 360°</h1><p>Carteira, comportamento, histórico e próximas ações em uma única visão.</p></div><button class="btn btn-primary" data-action="new-client">+ Novo cliente</button></div>
+          <div class="toolbar multi-row">
+            <div class="search-box"><span>⌕</span><input id="clientSearch" placeholder="Buscar nome, telefone, CPF ou e-mail"></div>
+            <select id="clientSegmentFilter"><option value="">Todos os segmentos</option></select>
+            <select id="clientRiskFilter"><option value="">Todos os riscos</option><option value="alto">Risco alto</option><option value="medio">Risco médio</option><option value="baixo">Risco baixo</option></select>
+            <select id="clientOwnerFilter" class="manager-only"><option value="">Todos os vendedores</option></select>
+            <button class="btn btn-ghost" id="advancedClientFilters">Filtros avançados</button>
+          </div>
+          <div class="selection-bar hidden" id="clientSelectionBar"><strong><span id="selectedClientCount">0</span> selecionados</strong><button class="text-btn manager-only" data-action="transfer-clients">Transferir carteira</button><button class="text-btn" data-action="tag-clients">Adicionar etiqueta</button><button class="text-btn" data-action="campaign-from-selection">Criar campanha</button><button class="text-btn" data-action="export-clients">Exportar</button></div>
+          <div class="section-card table-card"><div class="table-wrap"><table><thead><tr><th><input type="checkbox" id="selectAllClients" aria-label="Selecionar todos"></th><th>Cliente</th><th>Última compra</th><th>Último contato</th><th>Próxima ação</th><th>Responsável</th><th>Segmento</th><th>Risco</th><th>Total gasto</th><th>Ações</th></tr></thead><tbody id="clientRows"></tbody></table></div><div id="clientEmpty"></div></div>
+        </section>
+
+        <section class="crm-view" id="view-segmentos" data-title="Segmentos">
+          <div class="view-head"><div><span class="eyebrow">Inteligência de carteira</span><h1>Segmentos inteligentes</h1><p>Grupos atualizados automaticamente por recência, frequência, valor e comportamento.</p></div><button class="btn btn-primary" data-action="new-segment">+ Criar segmento</button></div>
+          <div class="segment-grid" id="segmentGrid"></div>
+          <div class="section-card"><div class="section-head"><div><h2>Classificação RFV</h2><p>Recência, frequência e valor calculados sobre compras concluídas.</p></div></div><div id="rfvDistribution"></div></div>
+        </section>
+
+        <section class="crm-view" id="view-atendimentos" data-title="Atendimentos">
+          <div class="view-head"><div><span class="eyebrow">Caixa de entrada comercial</span><h1>Atendimentos</h1><p>Conversas e retornos organizados sem inventar status do WhatsApp.</p></div><button class="btn btn-primary" data-action="new-attendance">+ Registrar atendimento</button></div>
+          <div class="status-tabs" id="attendanceTabs"><button class="active" data-status="">Todos</button><button data-status="nova">Novas</button><button data-status="aguardando_vendedor">Aguardando vendedor</button><button data-status="aguardando_cliente">Aguardando cliente</button><button data-status="agendada">Agendadas</button><button data-status="concluida">Concluídas</button><button data-status="atrasada">Atrasadas</button></div>
+          <div class="inbox-layout"><div class="section-card inbox-list" id="attendanceList"></div><div class="section-card inbox-detail" id="attendanceDetail"></div></div>
+        </section>
+
+        <section class="crm-view" id="view-agenda" data-title="Agenda">
+          <div class="view-head"><div><span class="eyebrow">Execução comercial</span><h1>Agenda e lembretes</h1><p>Retornos, pós-vendas, reuniões e tarefas em um só lugar.</p></div><button class="btn btn-primary" data-action="new-task">+ Nova atividade</button></div>
+          <div class="toolbar"><div class="status-tabs compact" id="agendaTabs"><button class="active" data-range="today">Hoje</button><button data-range="week">Semana</button><button data-range="month">Mês</button><button data-range="all">Lista</button></div><select id="agendaStatus"><option value="">Todos os status</option><option value="pendente">Pendentes</option><option value="concluida">Concluídas</option><option value="atrasada">Atrasadas</option></select></div>
+          <div class="agenda-grid" id="agendaList"></div>
+          <!-- Integração aditiva: agendamentos de clientes dentro da Agenda existente -->
+          <div class="section-card" id="on-agenda">
+            <div class="on-section-head"><div><h2>Agendamentos da loja</h2><p class="on-hint">Provas, ajustes, retornos e retiradas. Cada vendedor acompanha seus compromissos.</p></div><button class="on-btn" id="on-agenda-new" type="button">Novo agendamento</button></div>
+            <div class="on-grid" id="on-agenda-list"><div class="on-empty">Carregando agendamentos…</div></div>
+          </div>
+        </section>
+
+        <section class="crm-view" id="view-funil" data-title="Funil">
+          <div class="view-head"><div><span class="eyebrow">Vendas</span><h1>Jornada de compra</h1><p>Acompanhe contatos, interesse em armações ou roupas, orçamento, retorno e compra.</p></div><button class="btn btn-primary" data-action="new-deal">+ Nova negociação</button></div>
+          <div class="kpi-grid compact" id="pipelineKpis"></div>
+          <div class="toolbar"><select id="dealOriginFilter"><option value="">Todas as origens</option><option>Loja</option><option>WhatsApp</option><option>Instagram</option><option>Indicação</option><option>Campanha</option><option>Site</option><option>Outro</option></select><select id="dealValueFilter"><option value="">Todos os valores</option><option value="1000">Acima de R$ 1.000</option><option value="3000">Acima de R$ 3.000</option><option value="5000">Acima de R$ 5.000</option></select><label>Fechamento até<input type="date" id="dealCloseFilter"></label></div>
+          <div class="kanban-wrap"><div class="kanban" id="dealKanban"></div></div>
+        </section>
+
+        <section class="crm-view" id="view-orcamentos" data-title="Orçamentos">
+          <div class="view-head"><div><span class="eyebrow">Vendas</span><h1>Orçamentos de clientes</h1><p>Orçamentos e produtos consultados pelos clientes da loja.</p></div><button class="btn btn-primary" data-action="new-quote">+ Novo orçamento</button></div>
+          <div class="section-card table-card"><div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Produto</th><th>Valor</th><th>Envio</th><th>Validade</th><th>Responsável</th><th>Status</th><th>Ações</th></tr></thead><tbody id="quoteRows"></tbody></table></div><div id="quoteEmpty"></div></div>
+        </section>
+
+        <section class="crm-view" id="view-produtos" data-title="Produtos e interesses">
+          <div class="view-head"><div><span class="eyebrow">Inteligência de demanda</span><h1>Preferências e produtos</h1><p>Marcas, modelos, estilos, tamanhos e itens procurados pelos clientes.</p></div></div>
+          <div class="kpi-grid compact" id="productKpis"></div><div class="two-columns"><div class="section-card"><div class="section-head"><h2>Interesses mais frequentes</h2></div><div id="interestRanking"></div></div><div class="section-card"><div class="section-head"><h2>Oportunidades por origem</h2></div><div id="originRanking"></div></div></div>
+          <!-- Integração aditiva: reservas operacionais dentro de Produtos -->
+          <div class="section-card" id="on-reservas"><div class="on-section-head"><div><h2>Reservas de produtos</h2><p class="on-hint">Separe itens para clientes e acompanhe prazos. Não reduz o estoque automaticamente.</p></div><button type="button" class="on-btn" id="on-reserva-new">Nova reserva</button></div><div class="on-grid" id="on-reservas-list"><div class="on-empty">Carregando reservas…</div></div></div>
+        </section>
+
+        <section class="crm-view" id="view-campanhas" data-title="Campanhas">
+          <div class="view-head"><div><span class="eyebrow">Engajamento</span><h1>Campanhas profissionais</h1><p>Segmentação, consentimento, revisão humana e histórico real.</p></div><button class="btn btn-primary" data-action="new-campaign">+ Nova campanha</button></div>
+          <div class="kpi-grid compact" id="campaignKpis"></div><div class="section-card table-card"><div class="table-wrap"><table><thead><tr><th>Campanha</th><th>Público</th><th>Elegíveis</th><th>Agendamento</th><th>Status</th><th>Negociações</th><th>Receita influenciada</th><th>Ações</th></tr></thead><tbody id="campaignRows"></tbody></table></div><div id="campaignEmpty"></div></div>
+        </section>
+
+        <section class="crm-view" id="view-jornadas" data-title="Jornadas">
+          <div class="view-head"><div><span class="eyebrow">Automação responsável</span><h1>Jornadas</h1><p>Gatilhos e tarefas automáticas com pausa e saída por objetivo atingido.</p></div><button class="btn btn-primary" data-action="new-journey">+ Criar jornada</button></div>
+          <div class="journey-grid" id="journeyGrid"></div>
+        </section>
+
+        <section class="crm-view" id="view-fidelidade" data-title="Fidelidade">
+          <div class="view-head"><div><span class="eyebrow">Experiência</span><h1>Pós-venda e fidelização</h1><p>Pontos, cashback, cupons, indicações, NPS e recuperação de insatisfeitos.</p></div><button class="btn btn-primary" data-action="new-loyalty">Registrar movimentação</button></div>
+          <div class="kpi-grid compact" id="loyaltyKpis"></div><div class="two-columns"><div class="section-card"><div class="section-head"><h2>Clientes no programa</h2></div><div id="loyaltyClients"></div></div><div class="section-card"><div class="section-head"><h2>Avaliações recentes</h2><button class="text-btn" data-action="new-survey">Registrar avaliação</button></div><div id="surveyList"></div></div></div>
+        </section>
+
+        <section class="crm-view" id="view-metricas" data-title="Métricas">
+          <div class="view-head"><div><span class="eyebrow">Performance confiável</span><h1>Métricas e relatórios</h1><p>Faturamento vem apenas de vendas concluídas; pipeline, apenas de oportunidades abertas.</p></div><button class="btn btn-ghost" data-action="export-metrics">Exportar relatório</button></div>
+          <div class="toolbar multi-row"><select id="metricCampaignFilter"><option value="">Todas as campanhas</option></select><select id="metricSegmentFilter"><option value="">Todos os segmentos</option></select><select id="metricChannelFilter"><option value="">Todos os canais</option><option>WhatsApp</option><option>Telefone</option><option>E-mail</option><option>Loja</option><option>Instagram</option><option>Outro</option></select><select id="metricProductFilter"><option value="">Todos os produtos</option></select><select id="metricOriginFilter"><option value="">Todas as origens</option></select></div>
+          <div class="kpi-grid" id="metricKpis"></div><div class="two-columns"><div class="section-card"><div class="section-head"><h2>Evolução do faturamento</h2></div><div class="chart" id="revenueChart"></div></div><div class="section-card"><div class="section-head"><h2>Conversão por etapa</h2></div><div id="conversionChart"></div></div></div><div class="two-columns"><div class="section-card"><div class="section-head"><h2>Motivos de perda</h2></div><div id="lossReasons"></div></div><div class="section-card"><div class="section-head"><h2>Comparação com período anterior</h2></div><div id="periodComparison"></div></div></div>
+        </section>
+
+        <section class="crm-view" id="view-equipe" data-title="Equipe">
+          <div class="view-head"><div><span class="eyebrow">Gestão</span><h1>Equipe e carteiras</h1><p>Carteira, execução, conversão e resultado sem duplicar a Liga ONDIS.</p></div><button class="btn btn-ghost" data-action="open-league">Abrir Liga ONDIS</button></div>
+          <div class="section-card table-card"><div class="table-wrap"><table><thead><tr><th>Vendedor</th><th>Clientes</th><th>Oportunidades</th><th>Tarefas atrasadas</th><th>Contatos</th><th>Conversão</th><th>Pipeline</th><th>Faturamento</th><th>Ações</th></tr></thead><tbody id="teamRows"></tbody></table></div><div id="teamEmpty"></div></div>
+        </section>
+
+        <section class="crm-view" id="view-integracoes" data-title="Integrações">
+          <div class="view-head"><div><span class="eyebrow">Administração</span><h1>Integrações</h1><p>Status técnico real. Nenhum canal é mostrado como conectado sem configuração.</p></div></div><div class="integration-grid" id="integrationGrid"></div>
+        </section>
+
+        <section class="crm-view" id="view-usuarios" data-title="Usuários e permissões">
+          <div class="view-head"><div><span class="eyebrow">Administração</span><h1>Usuários e permissões</h1><p>Acesso por loja, perfil e responsabilidade.</p></div></div><div class="section-card table-card"><div class="table-wrap"><table><thead><tr><th>Usuário</th><th>E-mail</th><th>Perfil</th><th>Loja</th><th>Status</th></tr></thead><tbody id="userRows"></tbody></table></div><div id="userEmpty"></div></div>
+        </section>
+
+        <section class="crm-view" id="view-lgpd" data-title="LGPD e auditoria">
+          <div class="view-head"><div><span class="eyebrow">Governança</span><h1>LGPD e auditoria</h1><p>Consentimentos, opt-out e ações sensíveis rastreadas.</p></div><button class="btn btn-ghost" data-action="export-audit">Exportar auditoria</button></div>
+          <div class="kpi-grid compact" id="lgpdKpis"></div><div class="two-columns"><div class="section-card"><div class="section-head"><h2>Consentimentos</h2></div><div id="consentList"></div></div><div class="section-card"><div class="section-head"><h2>Registro de auditoria</h2></div><div id="auditList"></div></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <aside class="super-drawer" id="superDrawer" aria-hidden="true">
+    <div class="super-head"><div><span>✦</span><strong>Super</strong><small>Copiloto ONDIS CRM</small></div><button class="icon-btn" id="closeSuper">×</button></div>
+    <div class="super-body"><p class="super-note">As respostas abaixo usam somente os dados carregados desta loja. Ações críticas sempre pedem confirmação.</p><div class="super-prompts" id="superPrompts"></div><div class="super-answer" id="superAnswer"><div class="empty-state small"><span>✦</span><strong>Como posso ajudar?</strong><p>Escolha uma pergunta para analisar os dados reais do CRM.</p></div></div></div>
+  </aside><div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <dialog class="crm-dialog" id="clientDialog"><form method="dialog" id="clientForm"><header><div><span class="eyebrow">Cliente 360°</span><h2 id="clientDialogTitle">Novo cliente</h2></div><button class="icon-btn" type="button" data-crm-close-dialog="">×</button></header><div class="form-grid three">
+    <label>Tipo<select name="tipo"><option value="pf">Pessoa física</option><option value="pj">Pessoa jurídica</option></select></label><label class="span-2">Nome completo / Razão social *<input name="nome" required></label><label>Nome fantasia<input name="nomeFantasia"></label><label>CPF / CNPJ<input name="documento"></label><label>Nascimento / Fundação<input name="nascimento" type="date"></label><label>Telefone principal *<input name="telefone" required placeholder="(00) 00000-0000"></label><label>WhatsApp<input name="whatsapp" placeholder="(00) 00000-0000"></label><label>E-mail<input name="email" type="email"></label><label>CEP<input name="cep"></label><label>Endereço<input name="endereco"></label><label>Número<input name="numero"></label><label>Complemento<input name="complemento"></label><label>Bairro<input name="bairro"></label><label>Cidade<input name="cidade"></label><label>Estado<input name="estado" maxlength="2"></label><label>Origem<select name="origem"><option>Loja</option><option>WhatsApp</option><option>Instagram</option><option>Indicação</option><option>Campanha</option><option>Site</option><option>Outro</option></select></label><label>Vendedor responsável<select name="ownerUid" id="clientOwnerSelect"><option value="">Sem responsável</option></select></label><label>Marcas preferidas<input name="marcas" placeholder="Separe por vírgulas"></label><label>Produtos de interesse<input name="interesses" placeholder="Separe por vírgulas"></label><fieldset class="span-3 crmV15PreferenceEditor"><legend>Preferências do varejo</legend><div class="crmV15PrefGrid"><label>Formato de armação (ótica)<input name="formatoArmacoes" placeholder="Ex.: quadrado, gatinho"></label><label>Cor de armação (ótica)<input name="corArmacoes" placeholder="Ex.: preto, dourado"></label><label>Material preferido (ótica)<input name="materialArmacoes" placeholder="Ex.: acetato, metal"></label><label>Tamanho de roupa (moda)<input name="tamanhoModa" placeholder="Ex.: P, M, G, 40"></label><label>Estilo preferido (moda)<input name="estiloModa" placeholder="Ex.: clássico, casual"></label><label>Categorias favoritas (moda)<input name="categoriasModa" placeholder="Ex.: camisas, vestidos"></label></div><p class="crmV15PrefHelp">Registre preferências comerciais, não receitas médicas ou informações sensíveis.</p></fieldset><label class="span-3">Observações<textarea name="obs" rows="3"></textarea></label><fieldset class="span-3"><legend>Consentimentos</legend><label class="check"><input type="checkbox" name="consentWhatsapp"> WhatsApp</label><label class="check"><input type="checkbox" name="consentEmail"> E-mail</label><label class="check"><input type="checkbox" name="consentSms"> SMS</label><label class="check"><input type="checkbox" name="optOut"> Não deseja receber comunicações</label></fieldset></div><input type="hidden" name="id"><footer><button class="btn btn-ghost" type="button" data-crm-close-dialog="">Cancelar</button><button class="btn btn-primary" value="default" id="saveClientButton">Salvar cliente</button></footer></form></dialog>
+
+  <dialog class="crm-dialog wide" id="client360Dialog"><div id="client360Content"></div></dialog>
+
+  <dialog class="crm-dialog" id="dealDialog"><form method="dialog" id="dealForm"><header><div><span class="eyebrow">Oportunidade</span><h2 id="dealDialogTitle">Nova negociação</h2></div><button class="icon-btn" type="button" data-crm-close-dialog="">×</button></header><div class="form-grid two"><label>Cliente *<select name="clientId" id="dealClientSelect" required></select></label><label>Produto ou interesse *<input name="produto" required></label><label>Valor da oportunidade *<input name="valor" inputmode="decimal" placeholder="0,00" required></label><label>Etapa<select name="etapa" id="dealStageSelect"></select></label><label>Origem<select name="origem"><option>Loja</option><option>WhatsApp</option><option>Instagram</option><option>Indicação</option><option>Campanha</option><option>Site</option><option>Outro</option></select></label><label>Responsável<select name="ownerUid" id="dealOwnerSelect"></select></label><label>Previsão de fechamento<input name="previsao" type="date"></label><label>Probabilidade (%)<input name="probabilidade" type="number" min="0" max="100" value="20"></label><label>Próxima ação<input name="proximaAcao"></label><label>Prazo da próxima ação<input name="proximaAcaoEm" type="datetime-local"></label><label class="span-2">Observações<textarea name="obs" rows="3"></textarea></label></div><input type="hidden" name="id"><footer><button class="btn btn-ghost" type="button" data-crm-close-dialog="">Cancelar</button><button class="btn btn-primary" value="default">Salvar negociação</button></footer></form></dialog>
+
+  <dialog class="crm-dialog" id="taskDialog"><form method="dialog" id="taskForm"><header><div><span class="eyebrow">Agenda</span><h2>Nova atividade</h2></div><button class="icon-btn" type="button" data-crm-close-dialog="">×</button></header><div class="form-grid two"><label>Tipo<select name="tipo"><option>Ligação</option><option>WhatsApp</option><option>Retorno</option><option>Reunião</option><option>Pós-venda</option><option>Orçamento</option><option>Tarefa</option></select></label><label>Cliente<select name="clientId" id="taskClientSelect"><option value="">Sem cliente</option></select></label><label class="span-2">Título *<input name="titulo" required></label><label>Responsável<select name="ownerUid" id="taskOwnerSelect"></select></label><label>Prazo *<input name="prazo" type="datetime-local" required></label><label>Prioridade<select name="prioridade"><option value="baixa">Baixa</option><option value="media" selected>Média</option><option value="alta">Alta</option></select></label><label>Status<select name="status"><option value="pendente">Pendente</option><option value="concluida">Concluída</option></select></label><label class="span-2">Detalhes<textarea name="descricao" rows="3"></textarea></label></div><footer><button class="btn btn-ghost" type="button" data-crm-close-dialog="">Cancelar</button><button class="btn btn-primary" value="default">Salvar atividade</button></footer></form></dialog>
+
+  <dialog class="crm-dialog" id="attendanceDialog"><form method="dialog" id="attendanceForm"><header><div><span class="eyebrow">Atendimento</span><h2>Registrar atendimento</h2></div><button class="icon-btn" type="button" data-crm-close-dialog="">×</button></header><div class="form-grid two"><label>Cliente *<select name="clientId" id="attendanceClientSelect" required></select></label><label>Canal<select name="canal"><option>WhatsApp</option><option>Telefone</option><option>E-mail</option><option>Loja</option><option>Instagram</option><option>Outro</option></select></label><label>Responsável<select name="ownerUid" id="attendanceOwnerSelect"></select></label><label>Status<select name="status"><option value="nova">Nova</option><option value="aguardando_vendedor">Aguardando vendedor</option><option value="aguardando_cliente">Aguardando cliente</option><option value="agendada">Agendada</option><option value="concluida">Concluída</option></select></label><label>Produto de interesse<input name="produto"></label><label>Próxima ação em<input name="proximaAcaoEm" type="datetime-local"></label><label class="span-2">Resumo do atendimento *<textarea name="resumo" rows="4" required></textarea></label></div><footer><button class="btn btn-ghost" type="button" data-crm-close-dialog="">Cancelar</button><button class="btn btn-primary" value="default">Salvar atendimento</button></footer></form></dialog>
+
+  <dialog class="crm-dialog" id="segmentDialog"><form method="dialog" id="segmentForm"><header><div><span class="eyebrow">Segmentação</span><h2>Novo segmento personalizado</h2></div><button class="icon-btn" type="button" data-crm-close-dialog="">×</button></header><div class="form-grid two"><label class="span-2">Nome *<input name="nome" required></label><label>Condição<select name="campo" id="segmentField"><option value="total">Total gasto</option><option value="compras">Quantidade de compras</option><option value="dias">Dias sem comprar</option><option value="cidade">Cidade</option><option value="ownerUid">Vendedor</option><option value="tag">Etiqueta</option></select></label><label>Operador<select name="operador"><option value="gte">Maior ou igual</option><option value="lte">Menor ou igual</option><option value="eq">Igual</option><option value="contains">Contém</option></select></label><label class="span-2">Valor *<input name="valor" required></label><label class="span-2">Combinação futura<select name="conector"><option value="and">E — todas as condições</option><option value="or">OU — qualquer condição</option></select></label></div><div class="preview-box" id="segmentPreview">Preencha a condição para calcular o público.</div><footer><button class="btn btn-ghost" type="button" data-crm-close-dialog="">Cancelar</button><button class="btn btn-primary" value="default">Salvar segmento</button></footer></form></dialog>
+
+  <dialog class="crm-dialog wide" id="campaignDialog"><form method="dialog" id="campaignForm"><header><div><span class="eyebrow">Campanha</span><h2 id="campaignDialogTitle">Nova campanha</h2></div><button class="icon-btn" type="button" data-crm-close-dialog="">×</button></header><div class="campaign-builder"><div class="form-grid two"><label class="span-2">Nome da campanha *<input name="nome" required></label><label>Segmento<select name="segmentId" id="campaignSegmentSelect"></select></label><label>Canal<select name="canal"><option>WhatsApp manual</option><option disabled>WhatsApp API — não configurado</option><option disabled>E-mail — não configurado</option><option disabled>SMS — não configurado</option></select></label><label>Agendar para<input name="agendadaEm" type="datetime-local"></label><label>Controle de frequência<select name="frequencia"><option value="once">Uma vez</option><option value="7">Não impactar quem recebeu nos últimos 7 dias</option><option value="30">Não impactar quem recebeu nos últimos 30 dias</option></select></label><label class="span-2">Mensagem *<textarea name="mensagem" rows="6" required placeholder="Oi {nome}, separei uma novidade para você na {loja}."></textarea></label><label>Variação B (opcional)<textarea name="mensagemB" rows="3" placeholder="Texto alternativo para teste A/B"></textarea></label><label>Excluir etiquetas<input name="excluirTags" placeholder="Ex.: bloqueado, atacado"></label></div><div class="phone-preview"><span>Prévia</span><div class="phone"><div class="phone-top">WhatsApp</div><div class="message-bubble" id="campaignPreview">Sua mensagem aparecerá aqui.</div></div></div></div><div class="review-grid" id="campaignReview"></div><footer><button class="btn btn-ghost" type="button" data-crm-close-dialog="">Cancelar</button><button class="btn btn-primary" value="default">Revisar e agendar campanha</button></footer></form></dialog>
+
+  <dialog class="crm-dialog" id="journeyDialog"><form method="dialog" id="journeyForm"><header><div><span class="eyebrow">Automação</span><h2>Criar jornada</h2></div><button class="icon-btn" type="button" data-crm-close-dialog="">×</button></header><div class="form-grid two"><label>Modelo<select name="modelo" id="journeyTemplate"><option>Boas-vindas</option><option>Aniversário</option><option>Pós-venda</option><option>Recuperação de orçamento</option><option>Cliente inativo</option><option>Produto reservado</option><option>Cashback vencendo</option><option>NPS negativo</option><option>Recompra</option><option>Nova coleção</option><option>Cliente VIP</option></select></label><label>Status<select name="status"><option value="rascunho">Rascunho</option><option value="ativa">Ativa</option></select></label><label class="span-2">Nome *<input name="nome" required></label><label>Gatilho<select name="gatilho"><option value="cliente_criado">Cliente criado</option><option value="aniversario">Aniversário</option><option value="venda_concluida">Venda concluída</option><option value="orcamento_parado">Orçamento parado</option><option value="inatividade">Inatividade</option><option value="nps_negativo">NPS negativo</option></select></label><label>Espera (dias)<input name="esperaDias" type="number" min="0" value="1"></label><label>Ação<select name="acao"><option value="criar_tarefa">Criar tarefa para vendedor</option><option value="whatsapp_manual">Preparar WhatsApp manual</option><option value="transferir">Transferir para vendedor</option></select></label><label>Objetivo de saída<select name="objetivo"><option value="compra">Cliente comprou</option><option value="resposta">Cliente respondeu</option><option value="negociacao_ganha">Negociação ganha</option></select></label></div><footer><button class="btn btn-ghost" type="button" data-crm-close-dialog="">Cancelar</button><button class="btn btn-primary" value="default">Salvar jornada</button></footer></form></dialog>
+
+  <dialog class="crm-dialog" id="transferDialog"><form method="dialog" id="transferForm"><header><div><span class="eyebrow">Carteira</span><h2>Transferir clientes</h2></div><button class="icon-btn" type="button" data-crm-close-dialog="">×</button></header><p id="transferSummary"></p><div class="form-grid"><label>Novo responsável<select name="ownerUid" id="transferOwnerSelect"><option value="">Liberar para a equipe</option></select></label><label>Motivo *<textarea name="motivo" rows="3" required></textarea></label></div><footer><button class="btn btn-ghost" type="button" data-crm-close-dialog="">Cancelar</button><button class="btn btn-primary" value="default">Confirmar transferência</button></footer></form></dialog>
+
+  <dialog class="crm-dialog" id="surveyDialog"><form method="dialog" id="surveyForm"><header><div><span class="eyebrow">Experiência</span><h2>Registrar avaliação</h2></div><button class="icon-btn" type="button" data-crm-close-dialog="">×</button></header><div class="form-grid two"><label>Cliente *<select name="clientId" id="surveyClientSelect" required></select></label><label>Tipo<select name="tipo"><option>NPS</option><option>CSAT</option></select></label><label>Nota *<input name="nota" type="number" min="0" max="10" required></label><label>Canal<select name="canal"><option>WhatsApp</option><option>Loja</option><option>E-mail</option><option>Telefone</option></select></label><label class="span-2">Comentário<textarea name="comentario" rows="3"></textarea></label></div><footer><button class="btn btn-ghost" type="button" data-crm-close-dialog="">Cancelar</button><button class="btn btn-primary" value="default">Salvar avaliação</button></footer></form></dialog>
+
+  <dialog class="crm-dialog" id="loyaltyDialog"><form method="dialog" id="loyaltyForm"><header><div><span class="eyebrow">Fidelidade</span><h2>Registrar movimentação</h2></div><button class="icon-btn" type="button" data-crm-close-dialog="">×</button></header><div class="form-grid two"><label>Cliente *<select name="clientId" id="loyaltyClientSelect" required></select></label><label>Tipo<select name="tipo"><option value="pontos">Pontos</option><option value="cashback">Cashback</option><option value="cupom">Cupom</option><option value="indicacao">Indicação</option></select></label><label>Valor / quantidade *<input name="valor" inputmode="decimal" required></label><label>Validade<input name="validade" type="date"></label><label class="span-2">Descrição<input name="descricao"></label></div><footer><button class="btn btn-ghost" type="button" data-crm-close-dialog="">Cancelar</button><button class="btn btn-primary" value="default">Salvar movimentação</button></footer></form></dialog>
+
+
+  <!-- Formulários isolados: não alteram os diálogos existentes do CRM -->
+  <dialog id="on-agenda-dialog" class="on-modal" aria-label="Novo agendamento"><h2>Novo agendamento</h2><form id="on-agenda-form" class="on-form">
+    <label>Tipo<select name="tipo" required><option>Retorno</option><option>Prova de roupa</option><option>Ajuste de peça</option><option>Retirada de pedido</option><option>Consulta</option><option>Outro</option></select></label>
+    <label>Data e hora<input type="datetime-local" name="dataHora" required></label>
+    <label>Cliente<input name="clienteNome" required maxlength="120" placeholder="Nome do cliente"></label>
+    <label>Contato<input name="telefone" maxlength="24" placeholder="Telefone"></label>
+    <label>Responsável<select name="ownerUid" id="on-agenda-owner" required></select></label>
+    <label>Status<select name="status"><option value="agendado">Agendado</option></select></label>
+    <label class="wide">Observações<textarea name="observacao" rows="3" maxlength="500"></textarea></label>
+    <footer class="wide"><button class="on-btn secondary" type="button" data-on-close="on-agenda-dialog">Cancelar</button><button type="submit" class="on-btn">Salvar agendamento</button></footer>
+  </form><div class="on-inline-error" id="on-agenda-error" role="status"></div></dialog>
+  <dialog id="on-reserva-dialog" class="on-modal" aria-label="Nova reserva"><h2>Reservar produto</h2><form id="on-reserva-form" class="on-form">
+    <label class="wide">Produto cadastrado (opcional)<select name="produtoId" id="on-reserva-produto"><option value="">Selecionar ou informar abaixo…</option></select></label>
+    <label class="wide">Produto / descrição<input name="produtoNome" required maxlength="180" placeholder="Produto, tamanho, cor ou referência"></label>
+    <label>Cliente<input name="clienteNome" required maxlength="120"></label>
+    <label>Contato<input name="telefone" maxlength="24"></label>
+    <label>Quantidade<input name="quantidade" type="number" min="1" max="50" value="1" required></label>
+    <label>Reservar até<input name="validade" type="date" required></label>
+    <label class="wide">Observações<textarea name="observacao" maxlength="500" rows="2"></textarea></label>
+    <footer class="wide"><button type="button" class="on-btn secondary" data-on-close="on-reserva-dialog">Cancelar</button><button type="submit" class="on-btn">Confirmar reserva</button></footer>
+  </form><div class="on-inline-error" id="on-reserva-error" role="status"></div></dialog>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <script>
+    (function(){
+      function releaseLoading(message){
+        var loading=document.getElementById("loadingScreen");
+        var banner=document.getElementById("permissionBanner");
+        if(!loading || !loading.classList.contains("show")) return;
+        loading.classList.remove("show");
+        loading.setAttribute("aria-hidden","true");
+        if(!banner) return;
+        banner.classList.remove("hidden");
+        banner.innerHTML='<div class="permission-copy"><strong>O CRM demorou mais do que o esperado.</strong><span>'+message+'</span></div><div class="permission-actions"><button class="btn btn-ghost" type="button" onclick="location.reload()">Tentar novamente</button><a class="btn btn-primary" href="./crm.html">Abrir CRM Simplificado</a></div>';
+      }
+      var fileMode=location.protocol==="file:";
+      var timer=setTimeout(function(){
+        releaseLoading(fileMode
+          ? "Abra o sistema pelo endereço publicado (HTTPS); módulos e autenticação não funcionam ao abrir o arquivo diretamente."
+          : "A conexão ou a autenticação não respondeu. Você pode tentar novamente ou continuar no CRM Simplificado.");
+      },fileMode?800:15000);
+      window.__ONDIS_CRM_RECOVERY__={timer:timer,release:releaseLoading};
+    })();
+  </script>
+  <script type="module" src="./crm-completo.js?v=15.0.0"></script>
+<script src="./ondis-crm-retail-v15.js?v=15.0.0" defer></script>
+<script src="./ondis-crm-dialogs-v15-2.js?v=15.2.0" defer></script>
+<script type="module" id="on-crm-extras">
+/* Agenda de clientes + reservas adicionadas ao CRM existente. Nenhuma função antiga é substituída. */
+import {initializeApp,getApp,getApps} from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js';
+import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js';
+import {getFirestore,collection,doc,getDoc,getDocs,query,where,limit,onSnapshot,addDoc,updateDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js';
+const cfg={apiKey:'AIzaSyCTjYwOpMpwhGbrsUFPOgO2V-GXAwfcubA',authDomain:'omnia-3b32b.firebaseapp.com',projectId:'omnia-3b32b',storageBucket:'omnia-3b32b.firebasestorage.app',messagingSenderId:'858764463578',appId:'1:858764463578:web:1fabf841013e2053bd44e3'};
+const app=getApps().length?getApp():initializeApp(cfg), auth=getAuth(app), db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate=v=>{if(!v)return '—';const d=new Date(String(v).length===10?v+'T12:00:00':v);return Number.isNaN(d.getTime())?'—':d.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:String(v).length===10?undefined:'short'});};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+const err=e=>e?.code==='permission-denied'?'Sem permissão no Firebase. Adicione as regras específicas da nova funcionalidade.':(e?.message||'Falha de conexão.');
+let user,storeId,me,admin=false,owners=[],products=[],agenda=[],reservas=[];let unsubs=[];
+function empty(id,msg){$(id).innerHTML=`<div class="on-empty">${safe(msg)}</div>`;}
+function ownerOptions(id){const own=owners.filter(v=>v.uid), opts=admin?own:[{uid:user.uid,name:me.name||user.email||'Eu'}];$(id).innerHTML=opts.map(p=>`<option value="${safe(p.uid)}">${safe(p.name)}</option>`).join('')||`<option value="${safe(user.uid)}">Meu usuário</option>`;}
+function shopFor(profile){let saved='';try{saved=sessionStorage.getItem('omnia_loja_ativa')||'';}catch(_){/* storage opcional */}const chosen=typeof window.ONDIS_LOJA?.escolher==='function'?window.ONDIS_LOJA.escolher(profile):(saved||profile.storeId||profile.storeIds?.[0]);const ids=[profile.storeId,...(Array.isArray(profile.storeIds)?profile.storeIds:[])];return profile.role==='superadmin'||ids.includes(chosen)?chosen:null;}
+async function loadOwners(){owners=[{uid:user.uid,name:me.name||user.email||'Eu'}];if(!admin)return;try{const docs=await Promise.all([getDocs(query(collection(db,'users'),where('storeId','==',storeId),limit(100))),getDocs(query(collection(db,'users'),where('storeIds','array-contains',storeId),limit(100)))]);const m=new Map(owners.map(p=>[p.uid,p]));docs.forEach(s=>s.forEach(d=>{const v=d.data();if(v.active!==false && v.pendingApproval!==true)m.set(d.id,{uid:d.id,name:v.name||v.email||d.id});}));owners=[...m.values()].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));}catch(e){console.warn('ONDIS: responsáveis',e);}ownerOptions('on-agenda-owner');}
+function agendaRender(){const sorted=[...agenda].sort((a,b)=>String(a.dataHora).localeCompare(String(b.dataHora)));const box=$('on-agenda-list');if(!sorted.length){empty(box.id,'Nenhum agendamento registrado nesta loja.');return;}
+ box.innerHTML=sorted.map(a=>{const late=a.status==='agendado'&&new Date(a.dataHora).getTime()<Date.now();const status=a.status==='agendado'&&late?'Pendente':({agendado:'Agendado',concluido:'Concluído',cancelado:'Cancelado'}[a.status]||a.status);return `<article class="on-item"><span class="on-chip">${safe(status)}</span><strong style="margin-top:8px">${safe(a.clienteNome)}</strong><div class="on-meta">${safe(a.tipo)} · ${safe(fmtDate(a.dataHora))}<br>${safe(a.telefone||'')}<br>${safe(a.ownerNome||'')}<br>${safe(a.observacao||'')}</div>${a.status==='agendado'?`<div style="display:flex;gap:7px;flex-wrap:wrap"><button class="on-action" data-on-agenda-complete="${safe(a.id)}">Concluído</button><button class="on-action" data-on-agenda-cancel="${safe(a.id)}">Cancelar</button></div>`:''}</article>`;}).join('');}
+function reservationRender(){const sorted=[...reservas].sort((a,b)=>String(a.validade).localeCompare(String(b.validade)));if(!sorted.length){empty('on-reservas-list','Nenhuma reserva registrada.');return;}
+ $('on-reservas-list').innerHTML=sorted.map(r=>{const expired=r.status==='reservado'&&String(r.validade)<today();const hrs=new Date(String(r.validade)+'T23:59:59').getTime()-Date.now();const urgent=r.status==='reservado'&&!expired&&hrs<=48*3600000;const status=expired?'Prazo vencido':urgent?'Vence em breve':({reservado:'Reservado',retirado:'Retirado',cancelado:'Cancelado'}[r.status]||r.status);return `<article class="on-item"><span class="on-chip">${safe(status)}</span><strong style="margin-top:8px">${safe(r.produtoNome)} <small>× ${Number(r.quantidade)||1}</small></strong><div class="on-meta">Cliente: ${safe(r.clienteNome)}<br>Validade: ${safe(fmtDate(r.validade))}<br>${safe(r.telefone||'')}<br>${safe(r.observacao||'')}</div>${r.status==='reservado'?`<div style="display:flex;gap:7px;flex-wrap:wrap"><button class="on-action" data-on-reserva-pick="${safe(r.id)}">Retirado</button><button class="on-action" data-on-reserva-cancel="${safe(r.id)}">Cancelar</button></div>`:''}</article>`;}).join('');}
+function start(){const aq=collection(db,'stores',storeId,'agendaLoja'),rq=collection(db,'stores',storeId,'reservasLoja');const qa=admin?query(aq,limit(100)):query(aq,where('ownerUid','==',user.uid),limit(100));const qr=admin?query(rq,limit(100)):query(rq,where('ownerUid','==',user.uid),limit(100));unsubs.push(onSnapshot(qa,s=>{agenda=s.docs.map(x=>({id:x.id,...x.data()}));agendaRender();},e=>empty('on-agenda-list',err(e))));unsubs.push(onSnapshot(qr,s=>{reservas=s.docs.map(x=>({id:x.id,...x.data()}));reservationRender();},e=>empty('on-reservas-list',err(e))));}
+async function loadProducts(){const select=$('on-reserva-produto');if(products.length)return;try{const s=await getDocs(query(collection(db,'stores',storeId,'produtos'),limit(80)));products=s.docs.map(d=>({id:d.id,...d.data()}));select.innerHTML='<option value="">Selecionar ou informar abaixo…</option>'+products.map(p=>`<option value="${safe(p.id)}">${safe(p.nome||p.name||p.titulo||p.codigo||p.id)}</option>`).join('');}catch(e){console.warn('ONDIS: catálogo indisponível',e);}}
+function configure(){for(const b of document.querySelectorAll('[data-on-close]'))b.addEventListener('click',()=>$(b.dataset.onClose)?.close());
+ $('on-agenda-new').addEventListener('click',()=>{const f=$('on-agenda-form');f.reset();ownerOptions('on-agenda-owner');f.elements.dataHora.value=today()+'T10:00';$('on-agenda-error').textContent='';$('on-agenda-dialog').showModal();});
+ $('on-reserva-new').addEventListener('click',()=>{const f=$('on-reserva-form');f.reset();let d=new Date();d.setDate(d.getDate()+2);f.elements.validade.value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');$('on-reserva-error').textContent='';$('on-reserva-dialog').showModal();loadProducts();});
+ $('on-reserva-produto').addEventListener('change',e=>{const p=products.find(v=>v.id===e.target.value);if(p)$('on-reserva-form').elements.produtoNome.value=p.nome||p.name||p.titulo||p.codigo||p.id;});
+ $('on-agenda-form').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,b=form.querySelector('[type=submit]');if(b.disabled)return;b.disabled=true;const d=Object.fromEntries(new FormData(form)),ow=owners.find(v=>v.uid===d.ownerUid);try{if(!admin&&d.ownerUid!==user.uid)throw Error('Responsável não autorizado');if(new Date(d.dataHora).getTime()<Date.now()-60000)throw Error('Escolha uma data futura');await addDoc(collection(db,'stores',storeId,'agendaLoja'),{storeId,ownerUid:d.ownerUid,ownerNome:ow?.name||me.name||'',criadoPor:user.uid,tipo:d.tipo,clienteNome:d.clienteNome.trim(),telefone:d.telefone.trim(),dataHora:d.dataHora,observacao:d.observacao.trim(),status:'agendado',criadoEmServidor:serverTimestamp()});$('on-agenda-dialog').close();}catch(ex){$('on-agenda-error').textContent=err(ex);}finally{b.disabled=false;}});
+ $('on-reserva-form').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('[type=submit]');if(b.disabled)return;b.disabled=true;const d=Object.fromEntries(new FormData(f));try{if(d.validade<today())throw Error('A validade deve ser hoje ou uma data futura.');await addDoc(collection(db,'stores',storeId,'reservasLoja'),{storeId,ownerUid:user.uid,ownerNome:me.name||user.email||'',criadoPor:user.uid,produtoId:d.produtoId||'',produtoNome:d.produtoNome.trim(),quantidade:Number(d.quantidade),clienteNome:d.clienteNome.trim(),telefone:d.telefone.trim(),validade:d.validade,observacao:d.observacao.trim(),status:'reservado',criadoEmServidor:serverTimestamp()});$('on-reserva-dialog').close();}catch(ex){$('on-reserva-error').textContent=err(ex);}finally{b.disabled=false;}});
+ $('on-agenda-list').addEventListener('click',async e=>{const b=e.target.closest('[data-on-agenda-complete],[data-on-agenda-cancel]');if(!b)return;const id=b.dataset.onAgendaComplete||b.dataset.onAgendaCancel,st=b.hasAttribute('data-on-agenda-complete')?'concluido':'cancelado';if(!confirm(st==='cancelado'?'Cancelar este agendamento?':'Marcar como concluído?'))return;b.disabled=true;try{await updateDoc(doc(db,'stores',storeId,'agendaLoja',id),{status:st,atualizadoEmServidor:serverTimestamp()});}catch(ex){alert(err(ex));b.disabled=false;}});
+ $('on-reservas-list').addEventListener('click',async e=>{const b=e.target.closest('[data-on-reserva-pick],[data-on-reserva-cancel]');if(!b)return;const id=b.dataset.onReservaPick||b.dataset.onReservaCancel,st=b.hasAttribute('data-on-reserva-pick')?'retirado':'cancelado';if(!confirm(st==='cancelado'?'Cancelar esta reserva?':'Confirmar que o cliente retirou o produto?'))return;b.disabled=true;try{await updateDoc(doc(db,'stores',storeId,'reservasLoja',id),{status:st,atualizadoEmServidor:serverTimestamp()});}catch(ex){alert(err(ex));b.disabled=false;}});
+}
+configure();
+onAuthStateChanged(auth,async u=>{for(const unsub of unsubs)unsub();unsubs=[];if(!u)return;user=u;try{const snap=await getDoc(doc(db,'users',u.uid));if(!snap.exists())throw Error('Perfil não encontrado');me=snap.data();if(me.active===false||me.pendingApproval===true)throw Error('Conta aguardando aprovação ou desativada');admin=['admin','superadmin'].includes(me.role);storeId=shopFor(me);if(!storeId)throw Error('Nenhuma loja autorizada foi selecionada');await loadOwners();ownerOptions('on-agenda-owner');start();}catch(e){empty('on-agenda-list',err(e));empty('on-reservas-list',err(e));}});
+</script>
+
+</body>
+</html>
